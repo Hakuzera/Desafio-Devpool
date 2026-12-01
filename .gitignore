@@ -29,3 +29,4 @@ dist-ssr
 
 # Banco de dados
 backend/database.sqlite
+.env
