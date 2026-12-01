@@ -2,7 +2,19 @@ const API_URL = "/users";
 
 const formulario = document.getElementById("formUsuario");
 const listaUsuarios = document.getElementById("listaUsuarios");
-const mensagem = document.getElementById("mensagem");
+const pesquisaUsuario = document.getElementById("pesquisaUsuario");
+
+pesquisaUsuario.addEventListener("input", () => {
+    const pesquisa = pesquisaUsuario.value.toLowerCase().trim();
+
+    const usuarios = listaUsuarios.querySelectorAll(".usuario");
+
+    usuarios.forEach((usuario) => {
+        const texto = usuario.textContent.toLowerCase();
+
+        usuario.hidden = !texto.includes(pesquisa);
+    });
+});
 
 const campoNome = document.getElementById("nome");
 const campoEmail = document.getElementById("email");
